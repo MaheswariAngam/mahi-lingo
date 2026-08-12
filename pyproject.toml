@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mahi-lingo"
+version = "0.1.0"
+description = "A maintainable German language learning application"
+requires-python = ">=3.11"
+
+dependencies = [
+    "Flask>=3.1,<4.0",
+    "Flask-SQLAlchemy>=3.1,<4.0",
+]
+
+[project.optional-dependencies]
+development = [
+    "pytest>=8.0,<9.0",
+    "pytest-cov>=6.0,<7.0",
+    "ruff>=0.11,<1.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "app"}
+
+[tool.setuptools.packages.find]
+where = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["app"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
