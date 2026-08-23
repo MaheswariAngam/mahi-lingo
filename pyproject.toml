@@ -11,6 +11,8 @@ requires-python = ">=3.11"
 dependencies = [
     "Flask>=3.1,<4.0",
     "Flask-SQLAlchemy>=3.1,<4.0",
+    "openai>=1.0",
+    "pydantic>=2.0,<3.0",
 ]
 
 [project.optional-dependencies]
