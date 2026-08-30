@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MahiLingo Vocabulary</title>
+    <style>
+        body {
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+        }
+
+        form {
+            display: grid;
+            gap: 12px;
+            padding: 20px;
+            background: #f3f4f6;
+            border-radius: 12px;
+        }
+
+        input,
+        button {
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        button {
+            color: white;
+            background: #2563eb;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .error{
+            color: #b91c1c;
+
+        }
+
+        .word {
+            margin-top: 12px;
+            padding: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+        }
+    </style>
+
+</head>
+<body>
+    <h1>MahiLingo</h1>
+    <p>Add German vocabulary one word at a time.</p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    <form method="post">
+        <label for="german">German word</label>
+        <input id="german"
+               name="german"
+               type="text"
+               required
+        >
+
+        <label for="english">English meaning</label>
+        <input
+              id="english"
+              name="english"
+              type="text"
+              required
+        >
+        <button type="submit">Add vocabulary</button>
+    </form>
+
+    <h2>Saved vocabulary</h2>
+
+    {% if words %}
+        {% for word in words %}
+            <div class="word">
+                <strong>{{ word.german }}</strong>
+                <span>- {{ word.english }}</span>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p> No vocabulary has been added yet.</p>
+    {% endif %}
+
+</body>
+</html>
